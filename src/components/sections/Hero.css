@@ -1,0 +1,223 @@
+.hero {
+  position: relative;
+  min-height: min(100svh, 980px);
+  display: flex;
+  align-items: center;
+  padding-top: calc(var(--header-h) + var(--space-8));
+  padding-bottom: var(--space-12);
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* Soft rose light from the top */
+.hero__backdrop {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--glow);
+}
+
+.hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 0.7fr);
+  align-items: center;
+  gap: clamp(var(--space-6), 7vw, var(--space-15));
+}
+
+.hero__copy {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-3);
+}
+
+.hero__name {
+  font-size: var(--fs-hero);
+  font-weight: 500;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+}
+
+.hero__name em {
+  font-style: italic;
+  font-weight: 500;
+  padding-right: 0.06em; /* keeps the italic overhang inside the gradient clip */
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--text-muted);
+  max-width: 30ch;
+}
+
+.hero__intro {
+  max-width: 54ch;
+  color: var(--text-muted);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.hero__meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  width: 100%;
+  margin-top: var(--space-3);
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+/* Disciplines separated by small diamonds */
+.hero__disciplines {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 18px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero__disciplines li {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.hero__disciplines li + li::before {
+  content: '';
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.hero__social {
+  display: flex;
+  gap: 6px;
+}
+
+.hero__social a {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  transition: color var(--dur-base) ease, border-color var(--dur-base) ease;
+}
+
+.hero__social a:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+/* ---------- Arch portrait ---------- */
+.hero__visual {
+  justify-self: end;
+  width: min(100%, 380px);
+}
+
+.portrait {
+  position: relative;
+}
+
+.portrait__frame {
+  position: relative;
+  aspect-ratio: 4 / 5;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  background: var(--surface-2);
+  box-shadow: var(--shadow-lg);
+}
+
+.portrait__frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 40%;
+}
+
+.portrait__monogram {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  background:
+    radial-gradient(70% 55% at 50% 30%, rgba(232, 194, 204, 0.28), transparent 70%),
+    linear-gradient(180deg, var(--surface-3), var(--surface));
+}
+
+.portrait__monogram span {
+  font-family: var(--font-display);
+  font-size: clamp(5rem, 13vw, 8.5rem);
+  font-weight: 500;
+  background: var(--gradient-brand);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.08em;
+}
+
+.hero__caption {
+  display: grid;
+  gap: 10px;
+  margin-top: var(--space-3);
+  padding-top: var(--space-2);
+  border-top: 1px solid var(--border);
+}
+
+.hero__focus {
+  display: grid;
+  gap: 6px;
+  font-family: var(--font-display);
+  font-size: 1.12rem;
+  font-style: italic;
+  line-height: 1.4;
+  color: var(--text);
+}
+
+.hero__focus .status {
+  font-style: normal;
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 860px) {
+  .hero {
+    min-height: auto;
+    padding-top: calc(var(--header-h) + var(--space-5));
+  }
+
+  .hero__grid {
+    grid-template-columns: 1fr;
+  }
+
+  /* Smaller screens: hide the portrait so About follows the intro directly */
+  .hero__visual {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .hero__actions .btn {
+    flex: 1 1 auto;
+  }
+
+  .hero__meta {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+}
