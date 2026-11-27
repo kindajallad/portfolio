@@ -1,0 +1,29 @@
+/* Centered section header: serif title + accent line, optional intro */
+.section-header {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  max-width: 760px;
+  margin: 0 auto clamp(var(--space-6), 7vw, var(--space-10));
+  text-align: center;
+}
+
+.section-header h2 {
+  width: fit-content; /* the accent line below follows the title's own width */
+  max-width: 100%;
+}
+
+/* Accent line under every section title — draws to the full title width when in view */
+.section-header h2::after {
+  content: '';
+  display: block;
+  width: 0;
+  height: 2px;
+  margin: 14px auto 0;
+  background: var(--accent);
+  transition: width 1000ms var(--ease-out) 150ms;
+}
+
+.section-header h2.is-in-view::after {
+  width: var(--line-w, 100%); /* --line-w: widest text line, measured in SectionHeader.jsx */
+}
