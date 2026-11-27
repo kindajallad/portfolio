@@ -1,0 +1,100 @@
+/* Centered, invitation-style contact */
+.contact {
+  background: var(--bg-alt);
+}
+
+.contact__grid {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-6);
+  text-align: center;
+}
+
+.contact__intro {
+  display: grid;
+  justify-items: center;
+}
+
+.contact__intro .section-header {
+  margin-bottom: var(--space-4);
+}
+
+.contact__email {
+  display: flex;
+  justify-content: center;
+}
+
+.contact__elsewhere {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-2);
+  width: 100%;
+}
+
+.contact__elsewhere-label {
+  color: var(--text-subtle);
+}
+
+.contact__links {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.contact__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 48px;
+  padding: 0 18px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xs);
+  color: var(--text-muted);
+  transition: color var(--dur-base) ease, border-color var(--dur-base) ease, background-color var(--dur-base) ease;
+}
+
+.contact__link-label {
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text);
+}
+
+.contact__link-handle {
+  display: none;
+}
+
+.contact__link-arrow {
+  width: 14px;
+  height: 14px;
+  color: var(--accent);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.contact__links a:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+
+.contact__links a:hover .contact__link-arrow {
+  transform: translate(2px, -2px);
+}
+
+@media (max-width: 520px) {
+  .contact__email,
+  .contact__email .btn {
+    width: 100%;
+  }
+
+  .contact__links li {
+    flex: 1 1 calc(50% - 10px);
+  }
+
+  .contact__links a {
+    justify-content: center;
+    width: 100%;
+  }
+}
