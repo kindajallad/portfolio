@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Design tokens (see docs/design-system.md)
+   ========================================================================== */
+
+:root {
+  /* Brand palette */
+  --plum-950: #18121a;
+  --plum-900: #1f1820;
+  --plum-850: #271f28;
+  --plum-800: #302630;
+  --plum-700: #493a49;
+  --rose-500: #c98798;
+  --rose-400: #d9a0af;
+  --rose-300: #e8c2cc;
+  --mauve-400: #b99ab5;
+  --ivory-50: #f8f3ee;
+  --ivory-100: #f3ece5;
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', 'Times New Roman', Georgia, serif;
+  --font-body: 'Manrope', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: var(--font-body); /* labels use letter-spaced small caps, not code type */
+
+  --fs-xs: 0.75rem;     /* 12px — small-caps labels */
+  --fs-sm: 0.9375rem;   /* 15px */
+  --fs-base: 1.0625rem; /* 17px */
+  --fs-md: clamp(1.125rem, 1rem + 0.4vw, 1.3125rem);
+  --fs-lg: clamp(1.5rem, 1.25rem + 0.9vw, 1.95rem);
+  --fs-xl: clamp(2rem, 1.5rem + 1.8vw, 3rem);
+  --fs-2xl: clamp(2.1rem, 1.5rem + 3.2vw, 4.4rem);
+  --fs-hero: clamp(3.4rem, 1.8rem + 7vw, 7.8rem);
+
+  --lh-tight: 1;
+  --lh-snug: 1.15;
+  --lh-body: 1.75;
+
+  /* 8-point spacing scale */
+  --space-1: 8px;
+  --space-2: 16px;
+  --space-3: 24px;
+  --space-4: 32px;
+  --space-5: 40px;
+  --space-6: 48px;
+  --space-8: 64px;
+  --space-10: 80px;
+  --space-12: 96px;
+  --space-15: 120px;
+  --section-pad: clamp(var(--space-10), 10vw, 136px);
+
+  /* Layout */
+  --container: 1180px;
+  --container-narrow: 820px;
+  --gutter: clamp(var(--space-2), 4vw, var(--space-6));
+  --header-h: 76px;
+
+  /* Radii — near-square for a tailored, classic feel */
+  --radius-xs: 2px;
+  --radius-sm: 3px;
+  --radius-md: 4px;
+  --radius-lg: 6px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-fast: 180ms;
+  --dur-base: 300ms;
+  --dur-slow: 800ms;
+
+  /* Layers */
+  --z-base: 1;
+  --z-raised: 10;
+  --z-header: 100;
+  --z-menu: 200;
+  --z-modal: 300;
+}
+
+/* ---------- Dark theme (default) ---------- */
+:root,
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: var(--plum-950);
+  --bg-alt: #1c151d;
+  --surface: var(--plum-900);
+  --surface-2: var(--plum-850);
+  --surface-3: var(--plum-800);
+  --border: rgba(232, 194, 204, 0.1);
+  --border-strong: rgba(232, 194, 204, 0.22);
+  --card-border: rgba(232, 194, 204, 0.26);
+
+  --text: #f5eee9;
+  --text-muted: #c2b4bd;
+  --text-subtle: #9d8d98;
+
+  --accent: var(--rose-400);
+  --accent-strong: var(--rose-300);
+  --accent-deep: var(--rose-500);
+  --accent-soft: rgba(217, 160, 175, 0.1);
+  --mauve: var(--mauve-400);
+  --on-accent: var(--plum-950);
+  --ornament: rgba(217, 160, 175, 0.55);
+
+  --gradient-brand: linear-gradient(120deg, var(--rose-300) 0%, var(--rose-400) 50%, var(--mauve-400) 100%);
+  --glow: radial-gradient(55% 60% at 50% 0%, rgba(201, 135, 152, 0.16) 0%, rgba(201, 135, 152, 0) 70%);
+  --grid-line: rgba(232, 194, 204, 0.05);
+
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.3);
+  --shadow-md: 0 18px 40px -22px rgba(0, 0, 0, 0.7);
+  --shadow-lg: 0 40px 80px -36px rgba(0, 0, 0, 0.8);
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent-strong);
+}
+
+/* ---------- Light theme: ivory ---------- */
+:root[data-theme='light'] {
+  color-scheme: light;
+  --bg: var(--ivory-50);
+  --bg-alt: var(--ivory-100);
+  --surface: #fffdfa;
+  --surface-2: #f6efe9;
+  --surface-3: #eee4dd;
+  --border: rgba(73, 58, 73, 0.12);
+  --border-strong: rgba(73, 58, 73, 0.22);
+  --card-border: rgba(73, 58, 73, 0.2);
+
+  --text: #231a22;
+  --text-muted: #594957;
+  --text-subtle: #75656f;
+
+  --accent: #9b5269;
+  --accent-strong: #84425a;
+  --accent-deep: #9b5269;
+  --accent-soft: rgba(155, 82, 105, 0.08);
+  --mauve: #7d5e79;
+  --on-accent: #ffffff;
+  --ornament: rgba(155, 82, 105, 0.5);
+
+  --gradient-brand: linear-gradient(120deg, #9b5269 0%, #b26d84 50%, #7d5e79 100%);
+  --glow: radial-gradient(55% 60% at 50% 0%, rgba(201, 135, 152, 0.16) 0%, rgba(201, 135, 152, 0) 70%);
+  --grid-line: rgba(73, 58, 73, 0.06);
+
+  --shadow-sm: 0 1px 2px rgba(73, 58, 73, 0.06);
+  --shadow-md: 0 18px 40px -24px rgba(73, 58, 73, 0.28);
+  --shadow-lg: 0 40px 80px -40px rgba(73, 58, 73, 0.35);
+  --focus-ring: 0 0 0 3px var(--bg), 0 0 0 4px var(--accent);
+}
