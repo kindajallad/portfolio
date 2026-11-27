@@ -1,0 +1,181 @@
+.projects__top {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  margin-bottom: clamp(var(--space-5), 5vw, var(--space-8));
+}
+
+.projects__top .section-header {
+  margin-bottom: 0;
+}
+
+/* ---------- Filter: classic text tabs ---------- */
+.project-filter {
+  display: inline-flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 4px var(--space-3);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-filter__btn {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 4px;
+  font-size: 0.74rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--text-subtle);
+  transition: color var(--dur-fast) ease;
+}
+
+.project-filter__btn::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 1px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.project-filter__btn:hover {
+  color: var(--text);
+}
+
+.project-filter__btn.is-active {
+  color: var(--accent);
+}
+
+.project-filter__btn.is-active::after {
+  transform: scaleX(1);
+}
+
+.project-filter__count {
+  font-family: var(--font-display);
+  font-size: 0.95rem;
+  font-style: italic;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+/* ---------- Grid of equal-size cards ---------- */
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(var(--space-3), 2.5vw, var(--space-4));
+  animation: fade-up 500ms var(--ease-out) both;
+}
+
+.projects__grid > li {
+  display: flex;
+}
+
+.case-card {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  box-shadow: var(--shadow-md);
+  /* Keeps the scroll-reveal fade (opacity/transform) alongside the hover states */
+  transition: border-color var(--dur-base) ease, box-shadow var(--dur-base) ease,
+    opacity var(--dur-slow) var(--ease-out), transform var(--dur-slow) var(--ease-out);
+}
+
+.case-card:hover,
+.case-card:focus-within {
+  border-color: var(--accent);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Image mounted inside the card like a framed print */
+.case-card__media {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  margin: 12px 12px 0;
+  border-radius: var(--radius-sm); /* soft corners in proportion to the card's own radius */
+  overflow: hidden;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+}
+
+.case-card__media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  transition: transform 1200ms var(--ease-out);
+}
+
+.case-card:hover .case-card__media img {
+  transform: scale(1.04);
+}
+
+.case-card__body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  flex: 1;
+  padding: var(--space-3);
+}
+
+.case-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 8px;
+  font-size: 0.66rem;
+  color: var(--text-subtle);
+}
+
+.case-card__meta span:first-child {
+  color: var(--accent);
+}
+
+.case-card__body h3 {
+  font-size: 2rem;
+  font-weight: 600;
+  line-height: 1.05;
+}
+
+.case-card__tagline {
+  font-size: var(--fs-sm);
+  color: var(--text-muted);
+  line-height: 1.65;
+}
+
+/* Pin the action(s) to the bottom so buttons line up across a row */
+.case-card__cta,
+.case-card__ctas {
+  margin-top: auto;
+}
+
+.case-card__ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 var(--space-3);
+}
+
+@media (max-width: 1024px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 680px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+
+  .project-filter {
+    gap: 4px var(--space-2);
+  }
+}

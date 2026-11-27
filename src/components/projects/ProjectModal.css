@@ -1,0 +1,233 @@
+:root.modal-open body {
+  overflow: hidden;
+}
+
+.project-modal {
+  width: min(1080px, calc(100vw - var(--gutter) * 2));
+  max-width: none;
+  max-height: calc(100dvh - var(--space-6));
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-lg);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  overscroll-behavior: contain;
+}
+
+.project-modal[open] {
+  animation: fade-up 420ms var(--ease-out) both;
+}
+
+.project-modal::backdrop {
+  background: rgba(14, 9, 13, 0.72);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+}
+
+.project-modal__content {
+  display: grid;
+  gap: var(--space-5);
+  padding: var(--space-4) clamp(var(--space-3), 4vw, var(--space-6)) clamp(var(--space-4), 4vw, var(--space-6));
+}
+
+.project-modal__header {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-raised);
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: var(--space-3);
+  padding: var(--space-3) clamp(var(--space-3), 4vw, var(--space-6));
+  background: color-mix(in srgb, var(--surface) 92%, transparent);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--border);
+}
+
+.project-modal__kind {
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.project-modal__header h2 {
+  font-size: var(--fs-2xl);
+}
+
+.project-modal__tagline {
+  color: var(--text-muted);
+  font-size: var(--fs-md);
+}
+
+.project-modal__close {
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--dur-fast) ease, background-color var(--dur-fast) ease;
+}
+
+.project-modal__close:hover {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.project-modal__cover {
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.project-modal__cover img {
+  width: 100%;
+}
+
+.project-modal__layout {
+  display: grid;
+  grid-template-columns: 240px minmax(0, 1fr);
+  gap: clamp(var(--space-4), 5vw, var(--space-8));
+}
+
+.project-modal__aside {
+  display: grid;
+  align-content: start;
+  gap: var(--space-3);
+}
+
+.project-modal__aside h3 {
+  margin-bottom: 10px;
+  color: var(--text-subtle);
+  font-weight: 500;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.project-modal__aside > div > ul:not(.tag-list) {
+  display: grid;
+  gap: 6px;
+  font-weight: 500;
+}
+
+.project-modal__links {
+  display: grid;
+  gap: 4px;
+}
+
+.project-modal__links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 36px;
+  color: var(--accent);
+  font-weight: 500;
+}
+
+.project-modal__links a:hover {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.project-modal__main {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.project-modal__summary {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  line-height: 1.5;
+}
+
+.project-modal__section {
+  display: grid;
+  gap: 10px;
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--border);
+}
+
+.project-modal__section h3 {
+  font-size: 1.125rem;
+}
+
+.project-modal__section p,
+.project-modal__section li {
+  color: var(--text-muted);
+}
+
+.project-modal__section ul:not(.tag-list) {
+  display: grid;
+  gap: 6px;
+  padding-left: 1.1em;
+}
+
+.project-modal__section li::marker {
+  color: var(--accent);
+}
+
+.stack {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.stack__group {
+  display: grid;
+  gap: 8px;
+}
+
+.stack__group .mono {
+  color: var(--text-subtle);
+}
+
+/* Gallery */
+.project-modal__gallery h3 {
+  margin-bottom: var(--space-2);
+  font-size: 1.125rem;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-3);
+  align-items: start;
+}
+
+.gallery__item {
+  display: grid;
+  gap: 10px;
+}
+
+.gallery__item img {
+  width: 100%;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border);
+  background: var(--surface-2);
+}
+
+.gallery__item--portrait img {
+  max-width: 280px;
+}
+
+.gallery__item figcaption {
+  color: var(--text-subtle);
+}
+
+@media (max-width: 760px) {
+  .project-modal {
+    width: 100vw;
+    max-height: 100dvh;
+    height: 100dvh;
+    border-radius: 0;
+    border: 0;
+  }
+
+  .project-modal__layout,
+  .gallery {
+    grid-template-columns: 1fr;
+  }
+}
