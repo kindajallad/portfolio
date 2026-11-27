@@ -201,6 +201,14 @@ for (const [w, h] of [[1024, 800], [768, 1000], [390, 844], [360, 740]]) {
       await scrollTo(s, 70); await shot(`m${w}-${s.slice(1)}`);
     }
     await evaluate(`window.scrollTo(0,0)`); await sleep(300);
+    // the project details dialog must fit the screen (no sideways scrolling)
+    await evaluate(`document.querySelectorAll('.case-card__cta')[0].click()`); await sleep(900);
+    report[`modalOverflow@${w}`] = await evaluate(`(() => { const d = document.querySelector('.project-modal'); const W = d.clientWidth; const L = d.getBoundingClientRect().left;
+      const over = [...d.querySelectorAll('*')].filter((el) => { const b = el.getBoundingClientRect(); return b.width > 0 && b.right > L + W + 1; }).map((el) => el.className || el.tagName);
+      return { scrollWidth: d.scrollWidth, clientWidth: W, offenders: [...new Set(over)].slice(0, 8) }; })()`);
+    await shot(`m${w}-modal`);
+    await evaluate(`document.querySelector('.project-modal').close()`); await sleep(400);
+    await evaluate(`window.scrollTo(0,0)`); await sleep(300);
     await evaluate(`document.querySelector('.menu-button').click()`); await sleep(700);
     await shot(`m${w}-menu`);
     report[`menuOpens@${w}`] = await evaluate(`document.getElementById('side-nav').classList.contains('is-open')`);
@@ -239,6 +247,10 @@ for (const w of [1024, 768, 390, 360]) {
   expect(o.scrollWidth <= o.clientWidth && !o.offenders.length, `horizontal overflow at ${w}px: ${o.offenders.join(', ')}`);
 }
 for (const w of [768, 390, 360]) expect(report[`menuOpens@${w}`], `side nav does not open at ${w}px`);
+for (const w of [768, 390, 360]) {
+  const m = report[`modalOverflow@${w}`];
+  expect(m && m.scrollWidth <= m.clientWidth && !m.offenders.length, `project dialog overflows at ${w}px: ${m?.offenders?.join(', ')}`);
+}
 for (const w of [768, 390, 360]) {
   expect(!report[`contentPushed@${w}`] && !report[`menuOpenAfterNav@${w}`], `${w}px: side nav should overlay and close after navigating`);
   expect(report[`backdropCloses@${w}`], `${w}px: tapping outside should close the side nav`);

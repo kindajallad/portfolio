@@ -28,6 +28,7 @@
 
 .project-modal__content {
   display: grid;
+  grid-template-columns: minmax(0, 1fr); /* children can never widen the dialog */
   gap: var(--space-5);
   padding: var(--space-4) clamp(var(--space-3), 4vw, var(--space-6)) clamp(var(--space-4), 4vw, var(--space-6));
 }
@@ -228,6 +229,6 @@
 
   .project-modal__layout,
   .gallery {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }
