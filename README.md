@@ -4,7 +4,7 @@ Personal portfolio of **Kinda Jallad**, Software Engineer and Computer Systems E
 
 ![Portfolio — hero section, dark theme](docs/preview-home.webp)
 
-> **Live site:** _add the deployed URL here_
+> **Live site:** [kinda-jallad.vercel.app](https://kinda-jallad.vercel.app)
 
 ---
 
