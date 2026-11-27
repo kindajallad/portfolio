@@ -1,0 +1,12 @@
+node_modules
+dist
+tests/output
+.env
+.env.local
+*.log
+.DS_Store
+
+# Local-only material (not part of the published repository)
+assets-src/
+backups/
+docs/content-research.md
