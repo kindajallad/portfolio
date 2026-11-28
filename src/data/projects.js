@@ -101,7 +101,7 @@ export const projects = [
     tagline: 'Swap & share your skills — two case studies: the web & mobile experience and the admin dashboard.',
     kind: 'Skill-sharing app · Web, mobile & admin dashboard',
     categories: ['uiux'],
-    tags: ['UX Research', 'Web & Mobile', 'Figma', 'Miro', 'Google Forms'],
+    tags: ['UX Research', 'Web & Mobile', 'Figma', 'Miro'],
     cover: { ...coverImg('skillswap-user'), alt: 'SkillSwap UI/UX case study header with two app screens' },
     links: {
       caseStudies: [

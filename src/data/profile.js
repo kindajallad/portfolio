@@ -2,7 +2,7 @@
 export const profile = {
   name: 'Kinda Jallad',
   title: 'Software Engineer',
-  role: 'Software Engineer & UI/UX Designer',
+  role: 'Software Engineer',
   location: 'Tulkarm, Palestine',
 
   // Set to '/images/profile.jpg' after adding the photo to public/images/.
