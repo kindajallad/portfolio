@@ -13,7 +13,7 @@ export const profile = {
   // Set to a PDF path (e.g. '/kinda-jallad-cv.pdf' in public/) to show a Resume button.
   resumeUrl: null,
 
-  // Public contact email (approved for display).
+  // Public contact email, used by the About and Contact sections.
   publicEmail: 'kndasadh@gmail.com',
 
   heroIntro:
